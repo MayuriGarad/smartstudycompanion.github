@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Study Companion - Quiz</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+margin:0;
+padding:0;
+}
+
+.container{
+width:60%;
+margin:auto;
+margin-top:60px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+.question{
+font-size:18px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+/* Vertical options */
+
+.option{
+display:block;
+background:#fafafa;
+padding:12px;
+border-radius:6px;
+margin-bottom:12px;
+border:1px solid #ddd;
+cursor:pointer;
+}
+
+.option input{
+margin-right:10px;
+}
+
+.option:hover{
+background:#e8f4ff;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:12px;
+background:#4CAF50;
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+.result{
+margin-top:20px;
+padding:15px;
+text-align:center;
+border-radius:6px;
+font-weight:bold;
+}
+
+.correct{
+background:#d4edda;
+color:#155724;
+}
+
+.wrong{
+background:#f8d7da;
+color:#721c24;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h2>🧠 Study Quiz</h2>
+
+
+
+<form method="POST">
+
+<div class="question">
+{{question.question}}
+</div>
+
+{% for option in question.options %}
+
+<label class="option">
+<input type="radio" name="answer" value="{{option}}" required>
+{{option}}
+</label>
+
+{% endfor %}
+
+<!-- ADD THIS LINE 🔥 -->
+<input type="hidden" name="question" value="{{question.question}}">
+
+<input type="hidden" name="correct" value="{{question.answer}}">
+
+<button type="submit">Submit Answer</button>
+
+</form>
+{% if score is not none %}
+
+<div class="result {% if score==1 %}correct{% else %}wrong{% endif %}">
+{% if score==1 %}
+✅ Correct Answer!
+{% else %}
+❌ Wrong Answer!
+{% endif %}
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>

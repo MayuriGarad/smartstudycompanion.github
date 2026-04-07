@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Study Chatbot</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#3f4250;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.chat-container{
+background:#4a4d5e;
+padding:20px;
+border-radius:12px;
+width:400px;
+}
+
+h2{
+color:white;
+text-align:center;
+}
+
+.chat-box{
+background:#1f2128;
+height:300px;
+padding:10px;
+border-radius:10px;
+margin-bottom:10px;
+color:white;
+overflow-y:auto;
+}
+
+.user-message{
+background:#1abc9c;
+padding:8px;
+border-radius:6px;
+text-align:right;
+margin-bottom:10px;
+}
+
+.bot-message{
+background:#2c2f3a;
+padding:8px;
+border-radius:6px;
+margin-bottom:10px;
+}
+
+input{
+width:75%;
+padding:8px;
+border-radius:6px;
+border:none;
+}
+
+button{
+padding:8px 15px;
+background:#1abc9c;
+border:none;
+border-radius:6px;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+<h2>Smart Study Chatbot 🤖</h2>
+
+<div class="chat-box">
+
+{% if message %}
+<div class="user-message">
+{{message}}
+</div>
+{% endif %}
+
+{% if response %}
+<div class="bot-message">
+🤖 {{response}}
+</div>
+{% endif %}
+
+</div>
+
+<form method="POST">
+
+<input type="text" name="message" placeholder="Ask study question..." required>
+
+<button type="submit">Send</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

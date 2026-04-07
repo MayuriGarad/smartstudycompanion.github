@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Note</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+margin:0;
+padding:0;
+}
+
+.container{
+width:40%;
+margin:auto;
+margin-top:80px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+h2{
+margin-top:0;
+text-align:center;
+color:#333;
+}
+
+label{
+font-weight:bold;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:8px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:14px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#4CAF50;
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+.back{
+display:block;
+text-align:center;
+margin-top:15px;
+text-decoration:none;
+color:#007bff;
+font-weight:bold;
+}
+
+.back:hover{
+text-decoration:underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h2>Edit Note</h2>
+
+<form method="POST">
+
+<label>Subject</label>
+<input type="text" name="subject" value="{{note.subject}}" required>
+
+<label>Note</label>
+<textarea name="note" required>{{note.note}}</textarea>
+
+<button type="submit">Update</button>
+
+</form>
+
+<a href="/notes" class="back">← Back to Notes</a>
+
+</div>
+</div>
+
+</body>
+</html>

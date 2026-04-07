@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Study Timetable</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+margin:0;
+padding:0;
+}
+
+.container{
+width:80%;
+margin:auto;
+margin-top:40px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+margin-bottom:30px;
+}
+
+h2{
+text-align:center;
+color:#333;
+}
+
+label{
+font-weight:bold;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:8px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#007bff;
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th{
+background:#007bff;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+background:#f1f1f1;
+}
+
+.back{
+display:block;
+text-align:center;
+margin-top:20px;
+text-decoration:none;
+color:#007bff;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h2>AI Generated Study Timetable</h2>
+
+
+<form method="POST">
+
+<label>Enter Subjects</label>
+<input type="text" name="subjects"
+placeholder="Example: Java, Python, DBMS, OS" required>
+
+<label>Weak Subjects (AI will give more time)</label>
+<input type="text" name="weak_subjects"
+placeholder="Example: Java is my weak subject">
+
+<button type="submit">Generate Timetable</button>
+
+</form>
+
+</div>
+
+{% if timetable %}
+
+<div class="card">
+
+<h2>Your Weekly Study Plan</h2>
+
+<table>
+
+<tr>
+<th>Day</th>
+<th>Plan</th>
+</tr>
+
+{% for day, plan in timetable.items() %}
+
+<tr>
+<td>{{day}}</td>
+<td>{{plan}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endif %}
+
+
+
+<a class="back" href="/dashboard">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

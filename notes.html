@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Study Companion - Notes</title>
+
+
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+margin:0;
+padding:0;
+}
+
+.container{
+width:80%;
+margin:auto;
+margin-top:40px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+margin-bottom:30px;
+}
+
+h2{
+margin-top:0;
+color:#333;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:8px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+background:#4CAF50;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+.search-box{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.note{
+background:#fafafa;
+padding:15px;
+border-radius:8px;
+margin-bottom:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.actions a{
+text-decoration:none;
+margin-left:10px;
+font-weight:bold;
+}
+
+.edit{
+color:#007bff;
+}
+
+.delete{
+color:red;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Add Note</h2>
+
+<form method="POST">
+
+<label>Subject</label>
+<input type="text" name="subject" required>
+
+<label>Note</label>
+<textarea name="note" required></textarea>
+
+<button type="submit">Add Note</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h2>Your Notes</h2>
+
+<form method="GET" class="search-box">
+
+<input type="text" name="search" placeholder="Search subject">
+
+<button type="submit">Search</button>
+
+</form>
+
+{% for n in notes %}
+
+<div class="note">
+
+<div>
+<b>{{n.subject}}</b><br>
+{{n.note}}
+</div>
+
+<div class="actions">
+
+<a href="{{ url_for('edit', id=n.id) }}">Edit</a>
+
+<a href="/delete/{{n.id}}" class="delete"
+onclick="return confirm('Delete this note?')">
+Delete
+</a>
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

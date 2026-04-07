@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tasks</title>
+</head>
+<body>
+
+<h2>Your Tasks</h2>
+
+<a href="/dashboard">Back to Dashboard</a>
+
+<hr>
+
+<h3>Add Task</h3>
+
+<form method="POST" action="/add_task">
+    <input type="text" name="task" placeholder="Enter task..." required>
+    <button type="submit">Add Task</button>
+</form>
+
+<hr>
+
+{% if tasks %}
+    {% for task in tasks %}
+        <div style="border:1px solid blue; padding:8px; margin:8px;">
+            {{ task["task"] }} -
+            <b>{{ task["status"] }}</b>
+
+            {% if task["status"] == "Pending" %}
+                <br>
+                <a href="/complete_task/{{ task['id'] }}">Mark Complete</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No tasks yet.</p>
+{% endif %}
+
+</body>
+</html>

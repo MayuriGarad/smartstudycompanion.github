@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reminder</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#eef2ff,#f8fafc);
+padding:40px;
+}
+
+/* Container */
+.container{
+max-width:700px;
+margin:auto;
+}
+
+/* Header */
+h2{
+margin-bottom:20px;
+color:#333;
+text-align:center;
+}
+
+/* Card */
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.05);
+margin-bottom:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+/* Text */
+.subject{
+font-size:18px;
+font-weight:600;
+color:#4f46e5;
+}
+
+.time{
+color:#777;
+}
+
+/* Empty */
+.empty{
+text-align:center;
+color:#999;
+margin-top:30px;
+}
+
+/* Button */
+.btn{
+display:block;
+margin:30px auto;
+padding:10px 20px;
+background:linear-gradient(90deg,#6c8cff,#4f46e5);
+color:white;
+text-decoration:none;
+border-radius:8px;
+width:150px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>⏰ Your Reminders</h2>
+
+{% if reminders %}
+
+    {% for r in reminders %}
+    <div class="card">
+        <div>
+            <div class="subject">{{ r.subject }}</div>
+            <div class="time">{{ r.day }} | {{ r.time }}</div>
+        </div>
+    </div>
+    {% endfor %}
+
+{% else %}
+
+    <p class="empty">No reminders available</p>
+
+{% endif %}
+
+<a href="/dashboard" class="btn">⬅ Back</a>
+
+</div>
+
+</body>
+</html>
